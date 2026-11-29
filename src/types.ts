@@ -9,6 +9,7 @@ export type Options = {
   exampleRepoUrl?: string
   verbose?: boolean
   skipExampleDb?: boolean
+  category?: string
 }
 
 export type Plugin = {
@@ -46,4 +47,5 @@ export type ReadmeOptions = {
   basePath: string
   repo: string
   plugin: Plugin
+  category: string
 }

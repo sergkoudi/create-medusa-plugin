@@ -6,7 +6,8 @@ import {
   createPlugin,
   createExample,
   createPackageJson,
-  createReadme
+  createReadme,
+  tagPluginCategory
 } from "../utils/creator/index.js"
 
 export default async function createDirectoryStructure({
@@ -18,7 +19,8 @@ export default async function createDirectoryStructure({
   pluginRepoUrl,
   exampleRepoUrl,
   verbose = false,
-  skipExampleDb = false
+  skipExampleDb = false,
+  category = "other"
 }: Options) {
   if (!repo) {
     return logMessage({
@@ -57,6 +59,12 @@ export default async function createDirectoryStructure({
     verbose
   })
 
+  tagPluginCategory({
+    plugin,
+    basePath: basePluginPath,
+    category
+  })
+
   createExample({
     plugin: plugin,
     example,
@@ -78,7 +86,8 @@ export default async function createDirectoryStructure({
   createReadme({
     basePath,
     repo,
-    plugin
+    plugin,
+    category
   })
 
   logMessage({

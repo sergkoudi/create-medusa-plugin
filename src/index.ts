@@ -6,7 +6,8 @@ import logMessage from "./utils/log-message.js"
 import {
   getPluginName,
   getRepoName,
-  getExampleName
+  getExampleName,
+  getCategory
 } from "./utils/creator/index.js"
 
 program
@@ -14,6 +15,7 @@ program
   .argument("[plugin-name]", "Plugin name to create")
   .option("-r, --repo <name>", "Root repository (monorepo) name")
   .option("-e, --example <name>", "Example folder name, where the `medusa` and `medusa-storefront` examples will be created")
+  .option("-c, --category <id>", "Category of the Gorgo plugin catalog, written to the plugin's npm keywords")
   .option("--directory-path <path>", "Path to the output directory for the root repository")
   .option("--plugin-repo-url <url>", "URL of repository to setup a Medusa plugin (forwards `repo-url` to `create-medusa-app`)")
   .option("--example-repo-url <url>", "URL of repository to setup an example Medusa backend (forwards `repo-url` to `create-medusa-app`)")
@@ -33,13 +35,14 @@ program
 const options = program.opts()
 
 async function run() {
-  const { plugin, repoName, exampleName } = await getParameters(program.args, options)
+  const { plugin, repoName, exampleName, category } = await getParameters(program.args, options)
   logMessage({
     message: [
       "You have definded the following:",
       `Root repository (monorepo) name: ${repoName}`,
       `Plugin name: ${plugin.fullName}`,
-      `Example name: ${exampleName}`
+      `Example name: ${exampleName}`,
+      `Catalog category: ${category}`
     ].join("\n  "),
     type: "success"
   })
@@ -62,6 +65,7 @@ async function run() {
       exampleRepoUrl: options.exampleRepoUrl,
       verbose: options.verbose,
       skipExampleDb: options.skipExampleDb,
+      category,
     })
   } else {
     logMessage({
@@ -85,10 +89,12 @@ async function getParameters(args: string[], options: OptionValues) {
     options.example,
     plugin.name
   )
+  const category = await getCategory(options.category)
   return {
     plugin,
     repoName,
-    exampleName
+    exampleName,
+    category
   }
 }
 

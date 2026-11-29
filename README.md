@@ -27,12 +27,19 @@ Replace `[plugin-name]` with your desired plugin name.
 | -------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------- |
 | `-r, --repo <name>`        | Root repository (monorepo) name                                                                      | _none_            |
 | `-e, --example <name>`     | Example folder name, where the `medusa` and `medusa-storefront` examples will be created             | _none_            |
+| `-c, --category <id>`      | Category of the [Gorgo plugin catalog](https://gorgojs.com/medusa/plugins). The tool writes `medusa-plugin-<id>` into the plugin's npm keywords. If you omit it, the tool asks | `other`           |
 | `--directory-path <path>`  | Path to the output directory for the root repository                                                 | Current directory |
 | `--plugin-repo-url <url>`  | URL of repository to setup a Medusa plugin (forwards `repo-url` to `create-medusa-app`)              | _none_            |
 | `--example-repo-url <url>` | URL of repository to setup an example Medusa backend (forwards `repo-url` to `create-medusa-app`)    | _none_            |
 | `--no-storefront`          | Do not include example storefront (forwards as `--with-nextjs-starter=false` to `create-medusa-app`) | `false`           |
 | `--skip-example-db`        | Skip creating the Medusa example database (forwards `--skip-db` to `create-medusa-app`)              | `false`           |
 | `--verbose`                | Show all logs of underlying commands (forwards `--verbose` to `create-medusa-app`)                   | `false`           |
+
+### Catalog Category
+
+The Medusa plugin starter tags every plugin `medusa-plugin-other`. `create-medusa-plugin` replaces it with the keyword of the category you choose and adds `medusa-v2` and `medusa-plugin-integration` if they are missing, so the [Gorgo plugin catalog](https://gorgojs.com/medusa/plugins) finds the plugin on npm and files it under that category. The categories are `payment`, `shipping`, `notification`, `cms`, `search`, `analytics`, `auth`, `erp`, `crm`, `catalog`, `marketplace`, `tax`, `subscriptions`, `reviews`, `file`, `admin` and `other`.
+
+The catalog checks each plugin against the [Quality Score](https://docs.gorgojs.com/resources/plugin-catalog#quality-score) criteria, and the generated monorepo README links to them.
 
 ## Examples
 
