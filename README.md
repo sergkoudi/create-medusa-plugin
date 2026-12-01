@@ -13,7 +13,7 @@
 
 ## Usage
 
-`create-medusa-plugin` uses the official [`create-medusa-app`](https://docs.medusajs.com/resources/create-medusa-app) under the hood to scaffold Medusa projects—including the plugin, backend and storefront folders. This ensures your setup follows official best practices and remains fully compatible with the Medusa ecosystem by leveraging the official Medusa app generator.
+`create-medusa-plugin` uses the official [`create-medusa-app`](https://docs.medusajs.com/resources/create-medusa-app) under the hood to scaffold Medusa projects—including the plugin, backend and storefront folders. This ensures your setup follows best practices and remains fully compatible with the Medusa ecosystem by leveraging the official Medusa app generator.
 
 ```bash
 npx create-medusa-plugin [plugin-name] [options]
