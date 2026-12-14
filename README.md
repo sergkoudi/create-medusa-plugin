@@ -39,7 +39,7 @@ Replace `[plugin-name]` with your desired plugin name.
 
 The Medusa plugin starter tags every plugin `medusa-plugin-other`. `create-medusa-plugin` replaces it with the keyword of the category you choose and adds `medusa-v2` and `medusa-plugin-integration` if they are missing, so the [Gorgo plugin catalog](https://gorgojs.com/medusa/plugins) finds the plugin on npm and files it under that category. The categories are `payment`, `shipping`, `notification`, `cms`, `search`, `analytics`, `auth`, `erp`, `crm`, `catalog`, `marketplace`, `tax`, `subscriptions`, `reviews`, `file`, `admin` and `other`.
 
-The catalog checks each plugin against the [Quality Score](https://docs.gorgojs.com/resources/plugin-catalog#quality-score) criteria, and the generated monorepo README links to them.
+The catalog checks each plugin against the [Quality Score](https://docs.gorgojs.com/resources/plugin-catalog#quality-score) criteria, and the generated monorepo README links to them. The generated README also links to [How to Manage Plugin Settings in Medusa Admin](https://docs.gorgojs.com/medusa-modules/integration/plugin-settings-in-admin), which covers plugins whose options a store admin changes after deployment.
 
 ## Examples
 
